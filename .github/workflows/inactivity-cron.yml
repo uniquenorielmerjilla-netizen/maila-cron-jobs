@@ -1,0 +1,18 @@
+name: Inactivity Reminder Cron
+
+on:
+  schedule:
+    - cron: '0 9 * * *'  # 9:00 AM UTC = 5:00 PM Philippine time
+  workflow_dispatch:      # para puwede mo rin i-trigger manually anytime
+
+jobs:
+  trigger-inactivity-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase Edge Function
+        run: |
+          curl -X POST \
+            'https://agxgbtfhjbceujdrlaqy.supabase.co/functions/v1/inactivity-reminder' \
+            -H 'Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}' \
+            -H 'Content-Type: application/json' \
+            --data '{}'
